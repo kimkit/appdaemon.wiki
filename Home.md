@@ -73,10 +73,17 @@ __注意__：最后一个参数是最长等待任务退出的时间（单位：�
 
 ## 常驻任务
 
-和定时任务不一样的是，常驻任务的添加方法如下：
+常驻任务的添加方法如下，和定时任务的唯一区别是第二个参数，要么传空（`""`），要么传需要创建的进程数量。
 
 ```
+127.0.0.1:6380> task.add getipinfoloop 2 php scripts/getipinfoloop.php
+OK
+127.0.0.1:6380> task.list
+1) "2019-07-17 20:21:02 | getipinfoloop_000 |  | php scripts/getipinfoloop.php"
+2) "2019-07-17 20:21:02 | getipinfoloop_001 |  | php scripts/getipinfoloop.php"
 ```
+
+如果需要平滑退出，常驻任务的命令需要处理 `SIGTERM` 信号，因为在任务退出时，`appdaemon` 进程会向任务经常发送此信号。
 
 ## `lua` 脚本任务
 
