@@ -189,6 +189,9 @@ else
 end
 ```
 
+说明下， `lua` 脚本不需要编写循环代码（`while true do ... end`），循环由 `appdaemon` 支持，脚本里只需要编写每一次循环的逻辑。
+所以在定义变量的时候需要先判断是否为 `nil` 再进行赋值。此外，要使用 `sleep` 休眠以防止 `CPU` 空转。
+
 __注意__：默认 `lua` 脚本任务也是没有开启的，开启请使用：`appdaemon -enable-lua-script`。
 
 此外，要更好的使用 `lua` 脚本任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看 [这里](https://github.com/kimkit/lualib)。
