@@ -135,7 +135,11 @@ tasks:
 - `rule`：定时任务规则或者常驻任务进程数；
 - `args`：任务命令。
 
+__注意__：默认自启动任务是没有开启的，开启需要使用 `appdaemon -enable-predefined-tasks` 。
+
 ## `lua` 脚本任务
+
+
 
 ## 配置详解
 
