@@ -37,6 +37,6 @@ redis-cli -h 127.0.0.1 -p 6380
 2. 第二个参数是定时任务的执行规则；
 3. 后面的参数是具体执行命令。
 
-__注意__：定时任务的规则和 `crontab` 的规则基本一致，但支持的粒度是：秒级，具体请参考 [这里](https://github.com/gorhill/cronexpr#implementation) 的说明。
+__注意__：定时任务的规则和 `crontab` 的规则类似，但支持的粒度是秒级，具体请参考 [这里](https://github.com/gorhill/cronexpr#implementation) 的说明。
 
 
