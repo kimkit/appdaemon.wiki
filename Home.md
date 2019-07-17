@@ -113,6 +113,26 @@ if ($statusfile = getenv("TASK_STATUS_FILE")) {
 }
 ```
 
+## 自启动任务
+
+所谓自启动任务就是随 `appdaemon` 启动的任务，任务信息保存在配置文件中，可以理解为 `task.add` 的参数保存在配置文件中。`config.yaml.inc.tasks.yaml` 中是一个示例配置：
+
+```yaml
+tasks:
+  - name: getipinfo
+    rule: "*/10 * * * * * *"
+    args: [php, scripts/getipinfo.php]
+  - name: getipinfoloop
+    rule: 2
+    args: [php, scripts/getipinfoloop.php]
+```
+
+其中字段意思同 `task.add` 参数：
+
+- `name`：任务名称；
+- `rule`：定时任务规则或者常驻任务进程数；
+- `args`：任务命令。
+
 ## `lua` 脚本任务
 
 ## 配置详解
