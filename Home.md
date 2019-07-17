@@ -160,7 +160,7 @@ idinit: 0
 
 说下各参数的意思：
 
-- `dsn`：数据库连接配置，具体参考[这里](https://github.com/go-sql-driver/mysql#dsn-data-source-name)；
+- `dsn`：数据库连接配置，具体参考 [这里](https://github.com/go-sql-driver/mysql#dsn-data-source-name)；
 - `sql`：查询脚本列表的语句；
 - `idname`：记录ID的字段名称；
 - `idinit`：记录ID的初始值。
@@ -185,7 +185,7 @@ else
 end
 ```
 
-__注意__：要使用 `lua` 定时任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看[这里](https://github.com/kimkit/lualib)。
+__注意__：要使用 `lua` 定时任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看 [这里](https://github.com/kimkit/lualib)。
 
 ## 配置详解
 
