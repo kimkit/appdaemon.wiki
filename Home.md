@@ -40,7 +40,14 @@ OK
 
 __注意__：定时任务的规则和 `crontab` 的规则类似，但支持的粒度是秒级，具体请参考 [这里](https://github.com/gorhill/cronexpr#implementation) 的说明。
 
-上面命令打印的内容会输出到：`logs/task_hello.output` 文件中。
+上面命令打印的内容会输出到：`logs/task_hello.output` 文件中，内容如下：
+
+```
+hello
+hello
+hello
+ ...
+```
 
 创建成功后，我们使用 `task.list` 命令可以查看所有的任务列表：
 
