@@ -83,7 +83,25 @@ OK
 2) "2019-07-17 20:21:02 | getipinfoloop_001 |  | php scripts/getipinfoloop.php"
 ```
 
-如果需要平滑退出，常驻任务的命令需要处理 `SIGTERM` 信号，因为在任务退出时，`appdaemon` 进程会向任务经常发送此信号。
+如果需要平滑退出，常驻任务的命令需要处理 `SIGTERM` 信号，因为在任务退出时，`appdaemon` 进程会向任务经常发送此信号。如下是 `scripts/getipinfoloop.php` 中的示例：
+
+```php
+$signalhandler = function ($signo) {
+    if ($signo == SIGINT) {
+        printf("\n");
+    }
+    printf(
+        "[%s] recv signal: %d\n",
+        date('Y-m-d H:i:s'),
+        $signo
+    );
+    exit(0);
+};
+
+pcntl_signal(SIGINT, $signalhandler);
+pcntl_signal(SIGHUP, $signalhandler);
+pcntl_signal(SIGTERM, $signalhandler);
+```
 
 ## `lua` 脚本任务
 
