@@ -26,4 +26,17 @@ __注意__：其中第一行的错误请忽略，无需在意。
 redis-cli -h 127.0.0.1 -p 6380
 ``` 
 
+连接成功后，我们使用 `task.add` 命令创建一个任务，这个任务每隔 `10` 秒打印出一行 `hello`。
+
+```
+127.0.0.1:6380> task.add hello "*/10 * * * * * *" echo hello
+```
+
+解释下各参数的意思：
+1. 第一个参数是任务的名称；
+2. 第二个参数是定时任务的执行规则；
+3. 后面的参数是具体执行命令。
+
+__注意__：定时任务的规则和 `crontab` 的规则基本一致，但支持的粒度是秒级，具体参考 [github.com/gorhill/cronexpr](https://github.com/gorhill/cronexpr#implementation) 项目说明。
+
 
