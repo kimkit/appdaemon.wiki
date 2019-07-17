@@ -57,7 +57,7 @@ hello
 ```
 
 使用 `|` 分割开的数据分别是：
-1. 上次定时任务执行或常驻任务（下面会细说）上报的时间；
+1. 最后一次任务执行时间；
 2. 任务名称；
 3. 任务规则；
 4. 任务命令。
@@ -82,6 +82,8 @@ OK
 1) "2019-07-17 20:21:02 | getipinfoloop_000 |  | php scripts/getipinfoloop.php"
 2) "2019-07-17 20:21:02 | getipinfoloop_001 |  | php scripts/getipinfoloop.php"
 ```
+
+__注意__：这里的时间是常驻任务__上报__时间。
 
 如果需要平滑退出，常驻任务的命令需要处理 `SIGTERM` 信号，因为在任务退出时，`appdaemon` 进程会向任务经常发送此信号。如下是 `scripts/getipinfoloop.php` 中的示例：
 
