@@ -104,6 +104,7 @@ pcntl_signal(SIGTERM, $signalhandler);
 ```
 
 此外，任务经常需要每隔一段时间向 `appdaemon` 进程上报消息表明当前运行正常，如果超过配置的上报时间，`appdameon` 会发送 `SIGKILL` 信号，立即杀死任务进程，并创建一个新的任务进程。
+
 上报的方式是将当前的时间戳写入指定文件，该文件的路径可以通过环境变量 `TASK_STATUS_FILE` 获得，示例代码如下：
 
 ```php
