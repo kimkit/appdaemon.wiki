@@ -185,13 +185,36 @@ else
 end
 ```
 
-__注意__：要使用 `lua` 定时任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看 [这里](https://github.com/kimkit/lualib)。
+__注意__：默认 `lua` 脚本任务也是没有开启的，开启请使用：`appdaemon -enable-lua-script`。
+
+此外，要更好的使用 `lua` 脚本任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看 [这里](https://github.com/kimkit/lualib)。
 
 ## 配置详解
 
 首先说下，配置文件默认是当前目录下的 `config.yaml`，可以通过 `-c` 参数指定其他文件。
 
 此外，配置文件支持多文件，所有满足 `<file>.inc.*` 规则的文件都会被加载。 例如：`config.yaml.inc.tasks.yaml`。 
+
+自启动任务和 `lua` 脚本任务的配置如上章节已说明，这里只说明下基础配置：
+
+```yaml
+daemon: false
+addr: 0.0.0.0:6380
+passwords:
+  - admin:abc123
+logsdir: logs
+reportinterval: 10
+stoptimeout: 10
+```
+
+具体参数说明如下：
+
+- `daemon`：是否后台执行；
+- `addr`：服务端监听地址；
+- `passwords`：授权密码列表（格式：`账号:密码`）；
+- `logsdir`：日志目录；
+- `reportinterval`：常驻任务最大上报间隔；
+- `stoptimeout`：停止任务最大等待时间（超过时间未退出则会强杀）。
 
 ## 其他重要文件
 
