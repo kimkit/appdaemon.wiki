@@ -185,6 +185,8 @@ else
 end
 ```
 
+__注意__：要使用 `lua` 定时任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看[这里](https://github.com/kimkit/lualib)。
+
 ## 配置详解
 
 ## 其他重要文件
