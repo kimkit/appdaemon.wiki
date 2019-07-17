@@ -218,3 +218,9 @@ stoptimeout: 10
 
 ## 其他重要文件
 
+- `logs/appdaemon.pid`：`appdaemon` 进程PID文件；
+- `logs/appdaemon.log`：`appdaemon` 日志文件；
+- `logs/jobs.json`：`appdaemon` 退出时保存运行中任务的文件；
+- `logs/task_<name>.status`：任务上报文件；
+- `logs/task_<name>.output`：任务标准输出文件；
+- `logs/luascript_<name>.output`：`lua` 脚本输出文件。
