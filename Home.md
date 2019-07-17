@@ -139,7 +139,51 @@ __注意__：默认自启动任务是没有开启的，开启请使用 `appdaemo
 
 ## `lua` 脚本任务
 
+`lua` 脚本任务是以协程的形式存在，使用 `job.list` 命令看到以 `luascript_` 开头的便是此类任务。
 
+`lua` 脚本的管理方式不同于定时任务和常驻任务，`lua` 脚本加载器负责从数据库同步任务脚本，`lua` 脚本执行器负责执行脚本。所以脚本的管理实际就是对数据库的管理。
+
+首先，需要在数据库建立相应的脚本表，表必须包括如下字段，具体可以参考 `scripts/db.sql`。
+
+- `id`：记录ID；
+- `name`：脚本名称；
+- `script`：脚本内容。
+
+然后，看下配置文件 `config.yaml.inc.luascript.yaml`：
+
+```
+dsn: "root@tcp(localhost)/base"
+sql: "select id,name,script from luascripts where status = 1 and id > %d order by id asc limit 64"
+idname: id
+idinit: 0
+```
+
+说下各参数的意思：
+
+- `dsn`：数据库连接配置，具体参考[这里](https://github.com/go-sql-driver/mysql#dsn-data-source-name)；
+- `sql`：查询脚本列表的语句；
+- `idname`：记录ID的字段名称；
+- `idinit`：记录ID的初始值。
+
+最后，看一下 `lua` 脚本定时任务的示例：
+
+```lua
+-- 创建定时任务对象
+if cron == nil then cron = newcron("*/10 * * * * * *") end
+-- 获取下一次执行的时间
+if nexttime == nil then nexttime = cron:next() end
+
+now = os.time()
+-- 判断当前时间是否大于预定执行时间
+-- 如果大于则打印脚本名称和脚本md5值并更新下一次执行时间
+-- 否则等待200毫秒
+if now >= nexttime then
+    printf("[%s] %s: %s\\n", os.date("%Y-%m-%d %H:%M:%S", now), scriptname, scriptmd5sum)
+    nexttime = cron:next()
+else
+    sleep(200)
+end
+```
 
 ## 配置详解
 
