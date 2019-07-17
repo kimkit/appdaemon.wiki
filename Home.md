@@ -39,4 +39,4 @@ redis-cli -h 127.0.0.1 -p 6380
 
 __注意__：定时任务的规则和 `crontab` 的规则类似，但支持的粒度是秒级，具体请参考 [这里](https://github.com/gorhill/cronexpr#implementation) 的说明。
 
-
+创建成功会返回 `OK`，我们可以使用 `task.list` 查看所有的任务列表：
