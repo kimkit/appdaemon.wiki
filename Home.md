@@ -211,7 +211,7 @@ stoptimeout: 10
 
 具体参数说明如下：
 
-- `daemon`：是否后台执行（可以使用参数 `-disable-dameon` 强制前台执行）；
+- `daemon`：是否后台执行（可以使用参数 `-disable-dameon` 强制不在后台执行）；
 - `addr`：服务端监听地址；
 - `passwords`：授权密码列表（格式：`账号:密码`）；
 - `logsdir`：日志目录；
