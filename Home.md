@@ -155,11 +155,25 @@ __注意__：默认自启动任务是没有开启的，开启请使用 `appdaemo
 
 然后，看下配置文件 `config.yaml.inc.luascript.yaml`：
 
-```
+```yaml
 dsn: "root@tcp(localhost)/base"
 sql: "select id,name,script from luascripts where status = 1 and id > %d order by id asc limit 64"
 idname: id
 idinit: 0
+libs:
+  runtags: |
+    function runtags(scriptname, args)
+        -- args = {}
+        -- args["t1"] = {"arg1"}
+        -- args["t2"] = {"arg2"}
+        for k, v in pairs(args) do
+            local ret, err = redis.call("#", "luascript.runner", scriptname, k, unpack(v))
+            if err ~= nil then
+                return err
+            end
+        end
+        return nil
+    end
 ```
 
 说下各参数的意思：
@@ -167,7 +181,8 @@ idinit: 0
 - `dsn`：数据库连接配置，具体请参考 [这里](https://github.com/go-sql-driver/mysql#dsn-data-source-name)；
 - `sql`：查询脚本列表的语句；
 - `idname`：记录ID的字段名称；
-- `idinit`：记录ID的初始值。
+- `idinit`：记录ID的初始值；
+- `libs`：自定义函数。
 
 最后，看一下 `lua` 脚本定时任务的示例：
 
@@ -193,7 +208,7 @@ end
 
 __注意__：默认 `lua` 脚本任务也是没有开启的，开启请使用：`appdaemon -enable-lua-script`。
 
-此外，要更好的使用 `lua` 脚本任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。我封装了部分通用的 `lua` 库，可以查看 [这里](https://github.com/kimkit/lualib)。
+此外，要更好的使用 `lua` 脚本任务需要自己扩展 `lua` 库。扩展 `lua` 库请修改 `pkg/common/lualib.go` 文件。
 
 ## 参数配置
 
