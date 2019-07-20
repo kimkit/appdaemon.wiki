@@ -87,8 +87,7 @@ map = jsondecode('{"a":1,"b":2}')
 -- 创建定时任务对象
 -- 语法参考: https://github.com/gorhill/cronexpr#implementation
 cron = newcron("*/10 * * * * * *")
--- 获取下一次定时任务的时间
-nexttime = cron:next()
+nexttime = cron:next() -- 获取下一次定时任务的时间
 -- 打印日志
 log.info("%v: %v", jobname, scriptname)
 log.error("%v: %v", jobname, scriptname)
