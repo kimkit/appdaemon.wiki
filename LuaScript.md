@@ -55,8 +55,11 @@ luascript.runner <name> <tag> [<arg> ...]
 
 ### 扩展方法
 
+如下是内置的方法，此外可以通过 `libs` 配置添加自定义的变量和方法。
+
 ```lua
--- 打印到日志文件,格式同Go (请使用此方法代替原生的`print`方法)
+-- 打印到日志文件,格式同Go
+-- 请使用此方法代替原生的`print`方法
 printf("%v: %v", jobname, scriptname)
 -- 休眠一段时间 (单位:毫秒)
 sleep(500)
@@ -81,6 +84,21 @@ map = queryparse("a=1&b=2")
 str = jsonencode({a = 1, b = 2})
 -- json反序列化
 map = jsondecode('{"a":1,"b":2}')
-
-
+-- 创建定时任务对象
+-- 语法参考: https://github.com/gorhill/cronexpr#implementation
+cron = newcron("*/10 * * * * * *")
+-- 获取下一次定时任务的时间
+nexttime = cron:next()
+-- 打印日志
+log.info("%v: %v", jobname, scriptname)
+log.error("%v: %v", jobname, scriptname)
+log.warning("%v: %v", jobname, scriptname)
+log.debug("%v: %v", jobname, scriptname)
+-- 发起http请求
+-- name是http实例名称 (默认会有一个: #)
+res, err = http.get(name, url, datamap, headermap)
+printf("%v %v %v %v", res.statuscode, res.header, res.body)
+res, err = http.post(name, url, datamap, headermap)
+printf("%v %v %v %v", res.statuscode, res.header, res.body)
+-- 
 ```
