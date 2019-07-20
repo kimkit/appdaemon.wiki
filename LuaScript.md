@@ -58,7 +58,7 @@ luascript.runner <name> <tag> [<arg> ...]
 如下是内置的方法，此外可以通过 `libs` 配置添加自定义的变量和方法。
 
 ```lua
--- 打印到日志文件,格式同Go
+-- 打印到日志文件(logs/luascript_*.output),格式同Go
 -- 请使用此方法代替原生的`print`方法
 printf("%v: %v", jobname, scriptname)
 -- 休眠一段时间 (单位:毫秒)
