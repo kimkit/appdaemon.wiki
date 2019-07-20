@@ -15,7 +15,7 @@ appdaemom -enable-lua-script
 下面说明下配置字段的含义：
 
 - `dbconfig`：数据库连接配置；
-  - `dsn`：数据库连接相关参数，具体请查看 [这里](#)；
+  - `dsn`：数据库连接相关参数，具体请查看 [这里](https://github.com/go-sql-driver/mysql#dsn-data-source-name)；
 - `idname`：自增字段名称，用于遍历所有任务，默认为 `id`；
 - `idinit`：自增字段起始值，默认为 `0`；
 - `filterpefix`：自动启动的脚本过滤前缀；
