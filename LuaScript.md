@@ -107,7 +107,7 @@ res, err = redis.pipeline(name, {
     {"get", "b"},
 })
 -- db客户端
--- name是http实例名称 (默认会有一个: #, 连到lua脚本配置的地址)
+-- name是db实例名称 (默认会有一个: #, 连到lua脚本配置的数据库)
 res, err = db.query(name, sql, args...)
 ret, err = db.exec(name, sql, args...)
 id, err = db.insert(name, sql, args...)
