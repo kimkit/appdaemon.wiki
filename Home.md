@@ -147,7 +147,7 @@ __注意__：默认自启动任务是没有开启的，开启请使用 `appdaemo
 
 此外，配置文件支持多文件，所有满足 `<file>.inc.*` 规则的文件都会被加载。 例如：`config.yaml.inc.tasks.yaml`。 
 
-自启动任务和 `lua` 脚本任务的配置如上章节已说明，这里只说明下基础配置：
+自启动任务的配置如上章节已说明，这里只说明下基础配置：
 
 ```yaml
 daemon: false
@@ -174,5 +174,4 @@ stoptimeout: 10
 - `logs/appdaemon.log`：`appdaemon` 日志文件；
 - `logs/jobs.json`：`appdaemon` 退出时保存运行中任务的文件；
 - `logs/task_<name>.status`：任务上报文件；
-- `logs/task_<name>.output`：任务标准输出文件；
-- `logs/luascript_<name>.output`：`lua` 脚本输出文件（使用 `printf` 方法）。
+- `logs/task_<name>.output`：任务标准输出文件。
