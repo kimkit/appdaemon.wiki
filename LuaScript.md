@@ -94,11 +94,28 @@ log.info("%v: %v", jobname, scriptname)
 log.error("%v: %v", jobname, scriptname)
 log.warning("%v: %v", jobname, scriptname)
 log.debug("%v: %v", jobname, scriptname)
--- 发起http请求
+-- http客户端
 -- name是http实例名称 (默认会有一个: #)
 res, err = http.get(name, url, datamap, headermap)
 printf("%v %v %v %v", res.statuscode, res.header, res.body)
 res, err = http.post(name, url, datamap, headermap)
 printf("%v %v %v %v", res.statuscode, res.header, res.body)
--- 
+-- redis客户端
+-- name是http实例名称 (默认会有一个: #, 连到本地实例)
+res, err = redis.call(name, "get", "a")
+res, err = redis.pipeline(name, {
+    {"get", "a"},
+    {"get", "b"},
+})
+-- db客户端
+-- name是http实例名称 (默认会有一个: #, 连到lua脚本配置的地址)
+res, err = db.query(name, sql, args...)
+ret, err = db.exec(name, sql, args...)
+id, err = db.insert(name, sql, args...)
+tx, err = db.begin(name) -- 事务
+res, err = tx:query(sql, args...)
+ret, err = tx:exec(sql, args...)
+id, err = tx:insert(sql, args...)
+err = tx:commit()
+err = tx:rollback()
 ```
