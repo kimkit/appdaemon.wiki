@@ -50,7 +50,7 @@ appdaemon -ui
 如果需要脚本带参数参数执行，请使用 `redis` 客户端调用如下命令：
 
 ```
-luascript.runner <name> <tag> [<arg> ...]
+luascript.runner <scriptname> <scripttag> [<scriptargs>...]
 ```
 
 ### 扩展方法
