@@ -54,3 +54,33 @@ luascript.runner <name> <tag> [<arg> ...]
 ```
 
 ### 扩展方法
+
+```lua
+-- 打印到日志文件,格式同Go (请使用此方法代替原生的`print`方法)
+printf("%v: %v", jobname, scriptname)
+-- 休眠一段时间 (单位:毫秒)
+sleep(500)
+-- 生成UUID
+str = uuid()
+-- 生成MD5
+str = md5("hello")
+-- 去除前后字符
+str = trim(" hello ") -- 去除前后空白
+str = trim(" hello ", "", "left") -- 去除前面空白
+str = trim(" hello ", "", "right") -- 去除后面空白
+str = trim("*hello*", "*") -- 去除前后星号
+str = trim("*hello*", "*", "left") -- 去除前面星号
+str = trim("*hello*", "*", "right") -- 去除前后星号
+-- 字符串分割
+arr = split("a|b|c", "|")
+-- 构造url查询字符串
+str = querybuild({a = 1, b = 2})
+-- 解析url查询字符串
+map = queryparse("a=1&b=2")
+-- json序列化
+str = jsonencode({a = 1, b = 2})
+-- json反序列化
+map = jsondecode('{"a":1,"b":2}')
+
+
+```
