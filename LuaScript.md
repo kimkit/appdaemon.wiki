@@ -34,7 +34,7 @@ appdaemon -ui
 管理界面相关的参数说明如下：
 
 - `addr`：管理界面监听地址；
-- `salt`：用于登录 `token` 加密的 `key` ，请设置的尽可能复杂；
+- `salt`：用于登录 `token` 加密的 `key` ；
 - `user`：登录账号和密码。
 
 ## `lua` 扩展
