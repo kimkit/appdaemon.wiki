@@ -1,4 +1,4 @@
-## Home
+## [Home](/kimkit/appdaemon/wiki)
 
 1. [安装](/kimkit/appdaemon/wiki#安装)
 2. [启动服务端](/kimkit/appdaemon/wiki#启动服务端)
@@ -8,7 +8,7 @@
 6. [参数配置](/kimkit/appdaemon/wiki#参数配置)
 7. [其他重要文件](/kimkit/appdaemon/wiki#其他重要文件)
 
-## LuaScript
+## [LuaScript](LuaScript)
 
 1. [启动 `lua` 脚本任务支持](LuaScript#启动-lua-脚本任务支持)
 2. [可视化管理界面](LuaScript#可视化管理界面)
