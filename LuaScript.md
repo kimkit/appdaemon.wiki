@@ -1,1 +1,56 @@
-# `lua` 脚本扩展
+`appdaemon` 除了支持以进程方式执行的任务（前章提到的都是这种方式），也支持以协程方式执行的任务—— `lua` 脚本任务。`lua` 脚本任务是一种常驻任务，通过内置的 `newcron` 方法也可以支持定时执行。
+
+## 启动 `lua` 脚本任务支持
+
+默认 `appdaemon` 并未开起 `lua` 脚本任务支持。如需开起请按照如下步骤操作：
+
+1. 导入 `scripts/db.sql` 到数据库；
+2. 配置文件中添加 `lua` 脚本任务相关配置，具体参考 `config.yaml.inc.luascript.yaml` 配置文件，下面会详细说明配置字段含义；
+3. 启动命令添加 `-enable-lua-script` 参数，具体如下：
+
+```shell
+appdaemom -enable-lua-script
+```
+
+下面说明下配置字段的含义：
+
+- `dbconfig`：数据库连接配置；
+  - `dsn`：数据库连接相关参数，具体请查看 [这里](#)；
+- `idname`：自增字段名称，用于遍历所有任务，默认为 `id`；
+- `idinit`：自增字段起始值，默认为 `0`；
+- `filterpefix`：自动启动的脚本过滤前缀；
+- `libs`：自定义的 `lua` 脚本，可以定义一些常用函数。
+
+## 可视化管理界面
+
+`appdaemon` 已集成一个简单的管理界面。请确保已配置好 `config.yaml.inc.luascript.yaml` 及 `config.yaml.inc.ui.yaml` 中涉及的选项，然后执行如下命令启动管理界面：
+
+```shell
+appdaemon -ui
+```
+
+然后在浏览器打开 <http://localhost:7982> 访问。
+
+管理界面相关的参数说明如下：
+
+- `addr`：管理界面监听地址；
+- `salt`：用于登录 `token` 加密的 `key` ，请设置的尽可能复杂；
+- `user`：登录账号和密码。
+
+## `lua` 扩展参考
+
+### 全局变量
+
+- `jobname`：系统任务名称；
+- `scriptname`：脚本名称；
+- `scriptmd5sum`：脚本 `md5` 值；
+- `scripttag`：脚本标签，用于执行多个相同脚本时使用；
+- `scriptargs`：脚本参数。
+
+如果需要脚本带参数参数执行，请使用 `redis` 客户端调用如下命令：
+
+```
+luascript.runner <name> <tag> [<arg> ...]
+```
+
+### 扩展方法
