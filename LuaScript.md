@@ -43,7 +43,7 @@ appdaemon -ui
 
 - `jobname`：系统任务名称；
 - `scriptname`：脚本名称；
-- `scriptmd5sum`：脚本 `md5` 值；
+- `scriptmd5sum`：脚本 `MD5` 值；
 - `scripttag`：脚本标签，用于执行多个相同脚本时使用；
 - `scriptargs`：脚本参数。
 
