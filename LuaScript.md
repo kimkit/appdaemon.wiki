@@ -118,3 +118,18 @@ id, err = tx:insert(sql, args...)
 err = tx:commit()
 err = tx:rollback()
 ```
+
+如下是一个定时任务的示例：
+
+```lua
+if cron == nil then cron = newcron("*/10 * * * * * *") end
+if nexttime == nil then nexttime = cron:next() end
+
+now = os.time()
+if now >= nexttime then
+    log.debug("%v: ...", jobname)
+    nexttime = cron:next()
+else
+    sleep(200)
+end
+```
