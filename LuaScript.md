@@ -29,7 +29,7 @@ appdaemom -enable-lua-script
 appdaemon -ui
 ```
 
-然后在浏览器打开 <http://localhost:7982> 访问。
+然后在浏览器打开 `http://localhost:7982` 访问。
 
 管理界面相关的参数说明如下：
 
