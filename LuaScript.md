@@ -1,5 +1,28 @@
 `lua` 脚本任务是一种常驻任务，通过内置的 `newcron` 方法也可以支持定时执行。
 
+## 试用
+
+1. 登录 [PWD](https://labs.play-with-docker.com/) ；
+2. 保存如下脚本为 `try.sh`，并修改为可执行：
+```shell
+#!/bin/bash
+
+repodir=appdaemon
+versiontag=$(curl -s https://api.github.com/repos/kimkit/appdaemon/tags | grep '"name"' | awk -F'"' '{print $4}' | head -n 1)
+
+rm -rf $repodir
+git clone https://github.com/kimkit/appdaemon.git $repodir
+cd $repodir
+mkdir bin
+wget -O bin/appdaemon.linux https://github.com/kimkit/appdaemon/releases/download/$versiontag/appdaemon.linux.$versiontag
+chmod +x bin/appdaemon.linux
+docker build -t appdaemon .
+docker-compose rm -f
+docker-compose up
+```
+3. 执行 `./try.sh` ；
+4. 访问 `7982` 端口，输入账号密码 `admin:abc123` 。
+
 ## 启动 `lua` 脚本任务支持
 
 默认 `appdaemon` 并未开起 `lua` 脚本任务支持。如需开起操作如下：
