@@ -143,6 +143,8 @@ err = tx:rollback()
 arr = getserveriplist()
 -- 根据网卡名称获取服务器IP列表
 arr = getserveriplistbyname("eth1")
+-- 获取服务端端口
+num = getserverport()
 -- 创建redis代理对象 (用于appdameon命令代理)
 proxy = newredisproxy()
 res, err = proxy:call("job.list")
