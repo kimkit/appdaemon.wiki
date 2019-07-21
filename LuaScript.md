@@ -1,6 +1,6 @@
 `lua` 脚本任务是一种常驻任务，通过内置的 `newcron` 方法也可以支持定时执行。
 
-## 试用
+## 快速试用
 
 1. 登录 [PWD](https://labs.play-with-docker.com/) ；
 2. 保存如下脚本为 `try.sh`，并修改为可执行：
