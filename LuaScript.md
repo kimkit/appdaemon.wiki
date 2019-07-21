@@ -6,6 +6,7 @@
 2. 赋值如下脚本在终端执行：
 ```shell
 bash -c '
+set -x
 repodir=appdaemon
 versiontag=$(curl -s https://api.github.com/repos/kimkit/appdaemon/tags | grep "\"name\"" | awk -F"\"" "{print \$4}" | head -n 1)
 rm -rf $repodir
