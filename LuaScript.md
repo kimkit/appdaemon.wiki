@@ -140,6 +140,16 @@ ret, err = tx:exec(sql, args...)
 id, err = tx:insert(sql, args...)
 err = tx:commit()
 err = tx:rollback()
+-- 获取服务器IP列表
+arr = getserveriplist()
+-- 根据网卡名称获取服务器IP列表
+arr = getserveriplistbyname("eth1")
+-- 创建redis代理对象 (用于appdameon命令代理)
+proxy = newredisproxy()
+res, err = proxy:call("job.list")
+res, err = proxy:pipeline({
+    {"job.list"}
+})
 ```
 
 如下是一个定时任务的示例：
