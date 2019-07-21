@@ -3,7 +3,7 @@
 ## 快速试用
 
 1. 登录 [PWD](https://labs.play-with-docker.com/) ；
-2. 赋值如下脚本在终端执行：
+2. 复制如下脚本在终端执行：
 ```shell
 bash -c '
 set -x
