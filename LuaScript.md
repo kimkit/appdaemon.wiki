@@ -3,13 +3,11 @@
 ## 快速试用
 
 1. 登录 [PWD](https://labs.play-with-docker.com/) ；
-2. 保存如下脚本为 `try.sh`，并修改为可执行：
+2. 赋值如下脚本在终端执行：
 ```shell
-#!/bin/bash
-
+bash -c '
 repodir=appdaemon
-versiontag=$(curl -s https://api.github.com/repos/kimkit/appdaemon/tags | grep '"name"' | awk -F'"' '{print $4}' | head -n 1)
-
+versiontag=$(curl -s https://api.github.com/repos/kimkit/appdaemon/tags | grep "\"name\"" | awk -F"\"" "{print \$4}" | head -n 1)
 rm -rf $repodir
 git clone https://github.com/kimkit/appdaemon.git $repodir
 cd $repodir
@@ -19,9 +17,9 @@ chmod +x bin/appdaemon.linux
 docker build -t appdaemon .
 docker-compose rm -f
 docker-compose up
+'
 ```
-3. 执行 `./try.sh` ；
-4. 访问 `7982` 端口，输入账号密码 `admin:abc123` 。
+3. 访问 `7982` 端口，输入账号密码 `admin:abc123` 。
 
 ## 启动 `lua` 脚本任务支持
 
