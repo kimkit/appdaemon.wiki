@@ -67,7 +67,10 @@ appdaemon -ui
 - `scriptname`：脚本名称；
 - `scriptmd5sum`：脚本 `MD5` 值；
 - `scripttag`：脚本标签；
-- `scriptargs`：脚本参数。
+- `scriptargs`：脚本参数；
+- `outputhook`：输出钩子函数。
+
+输出钩子函数请参考 `config.yaml.inc.luascript.yaml` 中配置，管理页面查看的日志是从数据库中读取，所以该函数请配置成向数据库写入。
 
 如需脚本带参数执行，请使用 `redis` 客户端调用如下命令：
 
