@@ -41,7 +41,8 @@ appdaemom -enable-lua-script
 - `idname`：自增字段名称，用于遍历所有任务，默认为 `id`；
 - `idinit`：自增字段起始值，默认为 `0`；
 - `filterpefix`：自动启动的脚本过滤前缀；
-- `libs`：自定义的 `lua` 脚本，可以定义一些常用函数。
+- `libs`：自定义的 `lua` 脚本，可以定义一些常用函数；
+- `bootstrap`：启动任务脚本。
 
 ## 可视化管理界面
 
